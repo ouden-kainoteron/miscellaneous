@@ -32,3 +32,7 @@ void draw_ellipse_hollow(uint32_t *pixels, int height, int width, int cx, int cy
 void draw_ellipse_fill(uint32_t *pixels, int height, int width, int cx, int cy, int a, int b, uint32_t color);
 
 void draw_triangle_fill(uint32_t *pixels, int height, int width, int x1, int y1, int x2, int y2, int x3, int y3, uint32_t color);
+
+void draw_triangle_fill_vec2(uint32_t *pixels, int height, int width, vec2 fp, vec2 sp, vec2 tp, uint32_t color);
+
+void print_on_terminal(uint32_t *pixels, size_t height, size_t width);

@@ -233,14 +233,14 @@ void conv_to_ppm(uint32_t *pixels, size_t height, size_t width, const char *file
     }
 
     for (int i = 0; i < (int) (width * height); ++i) {
-	// RGBA 0xRRGGBBAA
+        // ABGR, i.e. 0xAABBGGRR
+        /*uint8_t red = (pixel>>(8*3))&0xFF;
+        uint8_t green = (pixel>>(8*2))&0xFF;
+        uint8_t blue = (pixel>>(8*1))&0xFF;
+        uint8_t alpha = (pixel>>(8*0))&0xFF;
+        (void)alpha;
+        fprintf(file, "%x%x%x", red, green, blue); */
         uint32_t pixel = pixels[i];
-	/*uint8_t red = (pixel>>(8*3))&0xFF;
-	uint8_t green = (pixel>>(8*2))&0xFF;
-	uint8_t blue = (pixel>>(8*1))&0xFF;
-	uint8_t alpha = (pixel>>(8*0))&0xFF;
-	(void)alpha;
-	fprintf(file, "%x%x%x", red, green, blue); */
         uint8_t bytes[3] = {
             pixel&0xFF,
             (pixel>>8)&0xFF,
@@ -254,6 +254,29 @@ void conv_to_ppm(uint32_t *pixels, size_t height, size_t width, const char *file
     }
 
     fclose(file);
+}
+
+void print_on_terminal(uint32_t *pixels, size_t height, size_t width)
+{
+    // \033[38;2;<r>;<g>;<b>m RGB foreground
+    // \033[48;2;<r>;<g>;<b>m RGB background
+    // print("\\033[2J                          - Clear the screen, move to (0,0)")
+
+    for (int i = 0; i < (int) height; ++i) {
+        for (int j = 0; j < (int) width; ++j) {
+            uint32_t pixel = pixels[i * width + j];
+            uint8_t bytes[3] = {
+                pixel&0xFF,
+                (pixel>>8)&0xFF,
+                (pixel>>16)&0xFF,
+            };
+            printf("\033[38;2;%d;%d;%dm█", bytes[0], bytes[1], bytes[2]);
+        }
+        printf("\n");
+    }
+    printf("\033[%dA", (int) height);
+    printf("\033[%dD", (int) width);
+    printf("\033[0m");
 }
 
 void draw_rectangle_fill(uint32_t *pixels, int piheight, int piwidth, int x, int y, int height, int width, uint32_t color)
@@ -522,20 +545,20 @@ void draw_triangle_fill(uint32_t *pixels, int height, int width, int x1, int y1,
 
     if ((x1 == x2 && x2 == x3) || (y1 == y2 && y2 == y3)) return;
 
-    if (x1 > x2 || x1 > x3) {
-        if (x1 > x2) {
-            swap_int(&y1, &y2);
-            swap_int(&x1, &x2);
-        }
-        if (x1 > x3) {
-            swap_int(&y1, &y3);
-            swap_int(&x1, &x3);
-        }
-        if (x2 > x3) {
-            swap_int(&y2, &y3);
-            swap_int(&x2, &x3);
-        }
+
+    if (x1 > x2) {
+        swap_int(&y1, &y2);
+        swap_int(&x1, &x2);
     }
+    if (x1 > x3) {
+        swap_int(&y1, &y3);
+        swap_int(&x1, &x3);
+    }
+    if (x2 > x3) {
+        swap_int(&y2, &y3);
+        swap_int(&x2, &x3);
+    }
+
 
     if (x1 == x2) {
         bresenham(pixels, height, width, x1, y1, x2, y2, color);
@@ -743,8 +766,13 @@ void draw_triangle_fill(uint32_t *pixels, int height, int width, int x1, int y1,
     }
 }
 
+void draw_triangle_fill_vec2(uint32_t *pixels, int height, int width, vec2 fp, vec2 sp, vec2 tp, uint32_t color)
+{
+    draw_triangle_fill(pixels, height, width, fp.x, fp.y, sp.x, sp.y, tp.x, tp.y, color);
+}
+
 void vecbres(uint32_t *pixels, int height, int width, vec2 fv, vec2 sv, uint32_t color)
-{    
+{
     bresenham(pixels, height, width, (int)fv.x + width / 2, height / 2 - (int) fv.y, (int)sv.x + width / 2, height / 2 - (int)sv.y, color);
 }
 

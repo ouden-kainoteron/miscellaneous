@@ -76,11 +76,11 @@ void graph(void)
     color_fill(pixels, height, width, BACKGROUND);
 
     // float coefs[] = { 2, 0, 0 };
-    float scale = 0.5;
+    float scale = 0.01;
     // int deg_two = 3;
     // int size = sizeof(coefs) / sizeof(coefs[0]);
 
-    sine(pixels, height, width, scale, color);
+    cust(pixels, height, width, scale, color);
 
     conv_to_ppm(pixels, height, width, path_file);
 }
@@ -193,5 +193,7 @@ void circli(void)
 int main()
 {
     graph();
+    circli();
+
     return 0;
 }
