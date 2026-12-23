@@ -39,7 +39,7 @@ void rotate_trigo()
 	vec2_rotate_itself(&sp, rta(angle));
 	vec2_rotate_itself(&tp, rta(angle));
         usleep(16 * 1000);
-        angle += 0.01;
+        angle += 0.0001;
 	print_on_terminal(pixels, HEIGHT, WIDTH);
     }
 }

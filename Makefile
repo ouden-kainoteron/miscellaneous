@@ -11,6 +11,7 @@ new:
 test:
 	cc -Wall -Wextra -o t test.c arithmos.c pinax.c poikilma.c && ./t
 
+
 .PHONY: clean
 clean:
 	-rm -f *.ppm ex *.txt t m
