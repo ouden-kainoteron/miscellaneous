@@ -11,10 +11,12 @@ new:
 test:
 	cc -Wall -Wextra -o t test.c arithmos.c pinax.c poikilma.c && ./t
 
+maini:
+	cc -Wall -Wextra -o mk main_kinon.c arithmos.c pinax_kinon.c  
 
 .PHONY: clean
 clean:
-	-rm -f *.ppm ex *.txt t m
+	-rm -f *.ppm ex *.txt t m mk
 
 
 

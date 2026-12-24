@@ -1,7 +1,7 @@
 // some names are changed to escape conflict with math.h
 #define PI 3.14159265358979
 
-#ifndef PINAX_H_
+#if !defined(PINAX_H_) && !defined(PINAX_KINON_H_)
 typedef struct {
     float x;
     float y;

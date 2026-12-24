@@ -628,6 +628,7 @@ void draw_triangle_fill(uint32_t *pixels, int height, int width, int x1, int y1,
 
     while (x1 < x3) {
         if (!stage2 && x1 == sx1) {
+            if (sy1 > y2) sy1 = y2;
             bresenham(pixels, height, width, x1, y1, sx1, sy1, color);
         } else if (stage2 && x1 == sx2) {
             bresenham(pixels, height, width, x1, y1, sx2, sy2, color);
@@ -675,7 +676,7 @@ void draw_triangle_fill(uint32_t *pixels, int height, int width, int x1, int y1,
             }
         }
 
-        if (sx1 < x2 && sx1 < x1) {
+        if (sx1 <= x2 && sx1 <= x1) {
             if (slope < 0 && slope >= -1) { // x1 - x2 line
                 if (eodecision > 0) { // up of line
                     eodecision += incr_e;
@@ -720,9 +721,8 @@ void draw_triangle_fill(uint32_t *pixels, int height, int width, int x1, int y1,
 
         if (x2 > x1 || x2 > sx1) continue;
 
-        if (!stage2) stage2 = 1;
-	
-        if (sx2 < x1) {
+        stage2 = 1;
+        if (sx2 <= x1) {
             if (slope3 < 0 && slope3 >= -1) { // y3 - y2 line
                 if (eodecision3 > 0) { // up of line
                     eodecision3 += incr_e3;

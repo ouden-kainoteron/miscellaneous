@@ -18,3 +18,6 @@ print("\\033[4m                          - Underline on")
 print("\\033[24m                         - Underline off\n")
 print("\\033[1m                          - Bold on")
 print("\\033[21m                         - Bold off")
+print("\\033[38;2;<r>;<g>;<b>m RGB foreground")
+print("\\033[48;2;<r>;<g>;<b>m RGB background")
+
