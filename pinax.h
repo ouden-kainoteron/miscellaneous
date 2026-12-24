@@ -36,3 +36,5 @@ void draw_triangle_fill(uint32_t *pixels, int height, int width, int x1, int y1,
 void draw_triangle_fill_vec2(uint32_t *pixels, int height, int width, vec2 fp, vec2 sp, vec2 tp, uint32_t color);
 
 void print_on_terminal(uint32_t *pixels, size_t height, size_t width);
+
+uint32_t mix_colors(uint32_t c1, uint32_t c2);

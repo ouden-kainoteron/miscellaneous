@@ -17,6 +17,20 @@ static inline void swap_int(int *a, int *b)
     *b = temp;
 }
 
+static inline void swap_float(float *a, float *b)
+{
+    float temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+static inline void swap_uint8_t(uint8_t *a, uint8_t *b)
+{
+    uint8_t temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
 /*
 dv - dvariable[axis]; this and x are added because without them the width * dy will not account the
 x +/- dv and will simply draw the lacking part of circle to other side, because it is higher
@@ -774,5 +788,43 @@ void draw_triangle_fill_vec2(uint32_t *pixels, int height, int width, vec2 fp, v
 void vecbres(uint32_t *pixels, int height, int width, vec2 fv, vec2 sv, uint32_t color)
 {
     bresenham(pixels, height, width, (int)fv.x + width / 2, height / 2 - (int) fv.y, (int)sv.x + width / 2, height / 2 - (int)sv.y, color);
+}
+
+static inline float lerp(float a, float b, float t)
+{
+    if (a == b) return a;
+    if (a > b) swap_float(&a, &b);
+    return t * (b - a) + a;
+}
+
+static inline uint8_t mixing_color_comp(uint8_t fcomp, uint8_t scomp, uint8_t a1, uint8_t a2, uint8_t lerped_a)
+{
+    if (fcomp == scomp) return fcomp;
+    if (fcomp > scomp) swap_uint8_t(&fcomp, &scomp);
+    return (fcomp * a1 + scomp * a2 * (255 - a1)) / lerped_a;
+}
+
+uint32_t mix_colors(uint32_t c1, uint32_t c2)
+{
+    // 0xAAGGBBRR
+    uint8_t r1 = c1&0xFF;
+    uint8_t g1 = (c1>>8)&0xFF;
+    uint8_t b1 = (c1>>16)&0xFF;
+    uint8_t a1 = (c1>>24)&0xFF;
+
+    uint8_t r2 = c2&0xFF;
+    uint8_t g2 = (c2>>8)&0xFF;
+    uint8_t b2 = (c2>>16)&0xFF;
+    uint8_t a2 = (c2>>24)&0xFF;
+    // n - new
+    uint8_t an = a1 + a2 * (255 - a1) / 255;
+
+    uint8_t rn = mixing_color_comp(r1, r2, a1, a2, an);
+    uint8_t gn = mixing_color_comp(g1, g2, a1, a2, an);
+    uint8_t bn = mixing_color_comp(b1, b2, a1, a2, an);
+    // 0xAAGGBBRR
+    uint32_t new_color = (((((an<<8)|bn)<<8)|gn)<<8)|rn;
+    
+    return new_color;
 }
 

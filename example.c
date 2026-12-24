@@ -6,16 +6,24 @@
 #define BACKGROUND 0xFF202020
 #define RED 0xFF0000FF
 
-void single(void)
+void single_rect(void)
 {
-    size_t height = 1;
-    size_t width = 2;
+    size_t height = 1000;
+    size_t width = 1500;
 
-    const char *path_file = "single.ppm";
+    const char *path_file = "rect.ppm";
 
     uint32_t pixels[height * width];
     color_fill(pixels, height, width, BACKGROUND);
 
+    int x = -100;
+    int y = -100;
+
+    int rewidth = 200;
+    int reheight = 200;
+    
+    draw_rectangle_fill(pixels, height, width, x, y, reheight, rewidth, RED);
+    
     conv_to_ppm(pixels, height, width, path_file);
 }
 
@@ -195,6 +203,6 @@ int main()
     circus();
     brese();
     triangle();
-    single();
+    single_rect();
     return 0;
 }

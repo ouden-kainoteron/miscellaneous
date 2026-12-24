@@ -37,7 +37,7 @@ void rotate_trigo()
 
     for (;;) {
         color_and_symbol_fill(pixels, symbols, HEIGHT, WIDTH, BACKGROUND, BACKGROUND_CHAR);
-        draw_triangle_fill(pixels, symbols, HEIGHT, WIDTH, cx + fp.x, cy - fp.y, cx + sp.x, cy - sp.y, cx + tp.x, cy - tp.y, color, symbol);
+        draw_triangle_fill(pixels, symbols, HEIGHT, WIDTH, cx + fp.x, cy - fp.y, cx + sp.x, cy - sp.y, cx + tp.x, cy - tp.y, BACKGROUND, symbol);
         vec2_rotate_itself(&fp, rta(angle));
         vec2_rotate_itself(&sp, rta(angle));
         vec2_rotate_itself(&tp, rta(angle));
